@@ -8,7 +8,6 @@ namespace :docker do
     abort "docker not found" unless system("docker", "version", out: File::NULL, err: File::NULL)
     system("docker", "build", "-t", ImageConfig::IMAGE, Rails.root.to_s) || abort("docker build failed")
   end
-
 end
 
 namespace :trivy do
@@ -18,7 +17,7 @@ namespace :trivy do
   task :scan do
     severity = ENV.fetch("SEVERITY", severity_default)
     abort "trivy not found " unless system("which trivy", out: File::NULL, err: File::NULL)
-    cmd = ["trivy", "image", "--exit-code", "1", "--severity", severity, ImageConfig::Image]
+    cmd = ["trivy", "image", "--exit-code", "1", "--severity", severity, ImageConfig::IMAGE]
     puts cmd.join " "
     system(*cmd) || abort("Trivy found issues or failed")
   end
