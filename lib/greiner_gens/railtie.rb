@@ -11,7 +11,10 @@ module GreinerGens
       require "generators/greiner/entraid/entraid_generator"
     end
     rake_tasks do
-      load File.expand_path("../tasks/docker.rake", __dir__)
+      tasks_dir = File.expand_path("../tasks")
+      Dir.glob(File.join(tasks_dir, "*.rake")).each do |file|
+        load file
+      end
     end
   end
 end
