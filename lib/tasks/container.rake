@@ -1,4 +1,4 @@
-require_relative ImageConfig
+require_relative "image_config"
 
 def container_web_default
   ImageConfig::IMAGE.gsub(":latest", "-web")
