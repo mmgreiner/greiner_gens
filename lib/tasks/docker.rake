@@ -6,7 +6,28 @@ namespace :docker do
   desc "Build the app's Docker image (IMAGE=#{ImageConfig.tag})"
   task :build do
     abort "docker not found" unless system("docker", "version", out: File::NULL, err: File::NULL)
-    system("docker", "build", "-t", ImageConfig.tag, Rails.root.to_s) || abort("docker build failed")
+
+    context = ENV.fetch("BUILD_CONTEXT", Rails.root.to_s)
+
+    cmd = %w[docker build -t]
+    cmd << ImageConfig.tag
+    cmd << context
+    puts cmd.join(" ")
+    system(*cmd) || abort("docker build failed #{$?.exitstatus}")
+  end
+
+  port = ENV.fetch("PORT", "3000:80")
+  desc "run (IMAGE=#{ImageConfig.tag}, PORT=#{port})"
+  task :run do
+    cmd = %w[docker --rm -p]
+    cmd << port
+    key = File.read("config/master.key")
+    cmd << "RAILS_MASTER_KEY=#{key}"
+    cmd << "--name"
+    cmd << ImageConfig.container
+    cmd << ImageConfig.name
+    puts cmd.join(" ")
+    system(*cmd) || abort("failed with #{$?.exitstatus}")
   end
 end
 
@@ -19,7 +40,7 @@ namespace :trivy do
     abort "trivy not found " unless system("which trivy", out: File::NULL, err: File::NULL)
     cmd = ["trivy", "image", "--exit-code", "1", "--severity", severity, ImageConfig.tag]
     puts cmd.join " "
-    system(*cmd) || abort("Trivy found issues or failed")
+    system(*cmd) || abort("Trivy found issues or failed with #{$?.exitstatus}")
   end
 
   desc "docker build and then trivy to scan for vulnerabilities"

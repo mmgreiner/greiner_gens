@@ -7,6 +7,10 @@ module ImageConfig
     "#{name}:#{version}"
   end
 
+  def self.container
+    default_name + "-web"
+  end
+
   def self.default_name
     app = Rails.application.class.module_parent_name.underscore  # DeutschKurs -> deutsch_kurs
     app.tr("_", "-")                                             # Docker-friendly

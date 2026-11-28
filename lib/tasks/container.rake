@@ -1,6 +1,8 @@
 require_relative "image_config"
 
 namespace :container do
+  container_web_default = ImageConfig.name + "-web"
+
   desc "Build the Apple Container image (DOCKERFILE=Dockerfile IMAGE=#{ImageConfig.tag} NO_CACHE=1 PULL=0)"
   task :build do
     dockerfile = ENV.fetch("DOCKERFILE", "Dockerfile")
@@ -8,7 +10,7 @@ namespace :container do
     cmd = %w[container build]
     cmd << "--pull" unless ENV["PULL"] == "0"   # always fetch the newest base image
     cmd << "--no-cache" if ENV["NO_CACHE"]
-    cmd += ["-f", dockerfile, "-t", image, "."]
+    cmd += ["-f", dockerfile, "-t", ImageConfig.tag, "."]
 
     puts cmd.join(" ")
     system(*cmd) or abort "container build failed (exit code #{$?.exitstatus})"
