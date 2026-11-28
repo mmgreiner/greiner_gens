@@ -1,11 +1,7 @@
 require_relative "image_config"
 
-def container_web_default
-  ImageConfig::IMAGE.gsub(":latest", "-web")
-end
-
 namespace :container do
-  desc "Build the Apple Container image (DOCKERFILE=Dockerfile IMAGE=#{ImageConfig::IMAGE} NO_CACHE=1 PULL=0)"
+  desc "Build the Apple Container image (DOCKERFILE=Dockerfile IMAGE=#{ImageConfig.tag} NO_CACHE=1 PULL=0)"
   task :build do
     dockerfile = ENV.fetch("DOCKERFILE", "Dockerfile")
 
