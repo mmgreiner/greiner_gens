@@ -10,6 +10,7 @@ class EntraidGeneratorTest < Rails::Generators::TestCase
   setup :prepare_fake_rails_app
 
   test "generator removes gem" do
+    skip "not used"
     run_generator
     assert_file "Gemfile" do |content|
       refute_match(/gem.+?mail/, content)

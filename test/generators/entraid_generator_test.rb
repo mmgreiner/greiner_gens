@@ -11,16 +11,19 @@ class EntraidGeneratorTest < Rails::Generators::TestCase
 
   test "generator adds config/entra.rb" do
     run_generator
-    assert_file "config/initializers/entra.rb"
+    assert_file "config/initializers/omniauth.rb"
     # assert_file 'config/application.rb' do |content|
     #   assert_match(/config.generators.template_engine = :slim/, content)
     # end
   end
 
+  # route 'get "/auth/:provider/callback", to: "omniauth_sessions#create"'
+  # route 'get "/auth/failure", to: redirect("/session/new")'
   test "generator adds routes" do
     run_generator
     assert_file "config/routes.rb" do |content|
-      assert_match(/omniauth_call/, content)
+      assert_match(/omniauth_sessions#create/, content)
+      assert_match(/auth\/failure/, content)
     end
   end
 
