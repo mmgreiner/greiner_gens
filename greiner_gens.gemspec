@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["mmgreiner"]
   spec.email = ["mmgreiner@bluewin.ch"]
 
-  spec.summary = "Provides simple generators for rails applications: slim templating, simple.css framework, openapi, and Entra-ID."
+  spec.summary = "Provides simple generators for rails applications: slim templating, simple.css framework, openapi, Entra-ID and docker rake tasks."
   spec.description = <<~DESC
     Provides the following generators for a rails project: slimmer adds slim to a"
     - slimmer adds the slim-rails gem and adjusts configuration accordingly
