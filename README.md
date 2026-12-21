@@ -1,10 +1,24 @@
 # GreinerGens
 
-These are two generators that simplify my rails life. They
+This utility provides generators for [Rails] and some tools to generate [rake] files.
+
+The **[Rails]** generators simplify my rails life. They
+
 - insert the necessary stylesheets and adopt the `application.html.erb` for [simplecss].
 - add the [slim][slim-rails] template and set the templating engine in `config/application.rb`.
+- adds authorization classes
+- add openapi controllers
 
+[Rails]: https://rubyonrails.org/
+[rake]: https://github.com/ruby/rake
 
+The **Tools** enable you to create rake tasks for
+
+- [Docker]
+- [Container]
+
+[Docker]: https://www.docker.com/
+[Container]: https://github.com/apple/container
 
 ## Installation
 
@@ -14,8 +28,14 @@ Install the gem and add to the application's Gemfile by executing:
 bundle add greiner_gens --github mmgreiner/greiner_gens --group development
 ```
 
+or install the tool locally:
 
-## Usage
+```bash
+gem install specific_install
+gem specific_install https://github.com/mmgreiner/greiner_gens
+```
+
+## Usage with Rails
 
 - generate your rails application as usual with `rails new my-app`
 - change into the rails app `cd my-app`
@@ -91,6 +111,17 @@ It adds some additional files to work with EntraID, the authentication mechanism
 ```
 
 You then have to apply a migration with `bin/rails db:migrate`.
+
+### Use the tools
+
+```bash
+Commands:
+  greiner_gens container       # Generate Apple Container Rake tasks
+  greiner_gens docker          # Generate Docker Rake tasks
+  greiner_gens help [COMMAND]  # Describe available commands or one specific command
+  greiner_gens rakefile        # Generate a standalone Rakefile. Options: --standard, --minitest
+  greiner_gens tree            # Print a tree of all available commands
+  ```
 
 ## Development
 
