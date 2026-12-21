@@ -7,13 +7,15 @@ require "rake"
 
 # Load all task files from lib/tasks
 Dir.glob("lib/tasks/**/*.rb").sort.each do |task_file|
-  import task_file
+  require_relative task_file
 end
 
+<%- if options[:minitest] -%>
 Rake::TestTask.new(:test) do |t|
   t.libs << "test"
   t.pattern = "test/**/*_test.rb"
 end
+<%- end -%>
 
 <%- unless defaults.empty? -%>
 task default: <%= defaults %>

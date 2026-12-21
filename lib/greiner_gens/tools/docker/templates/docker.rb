@@ -3,8 +3,6 @@
 DEFAULT_IMAGE = "app:latest"
 DEFAULT_NAME = "app"
 
-include Support
-
 namespace :docker do
   def self.container
     ENV.fetch("CONTAINER", name)

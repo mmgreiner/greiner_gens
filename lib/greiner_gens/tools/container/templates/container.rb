@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-include Support
-
 namespace :container do
   desc "Build container image"
   task :build do
