@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module Support
-  DEFAULTS = {
-    label: "latest",
-    name: "app"
-  }
+  unless const_defined?(:DEFAULTS, false)
+    DEFAULTS = {
+      label: "latest",
+      name: "app"
+    }.freeze
+  end
 
   def label
     ENV.fetch("LABEL", DEFAULTS[:label])
