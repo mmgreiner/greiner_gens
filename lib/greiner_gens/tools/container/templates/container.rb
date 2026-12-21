@@ -11,6 +11,11 @@ namespace :container do
     sh "container", "run", "--name", ENV.fetch("NAME", "app"), ENV.fetch("IMAGE", "app:latest")
   end
 
+  desc "Start container"
+  task :start do
+    sh "container", "start", ENV.fetch("NAME", "app")
+  end
+
   desc "Stop container"
   task :stop do
     sh "container", "stop", ENV.fetch("NAME", "app")

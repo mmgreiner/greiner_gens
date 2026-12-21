@@ -4,7 +4,6 @@ DEFAULT_IMAGE = "app:latest"
 DEFAULT_NAME = "app"
 
 namespace :docker do
-
   def self.image
     ENV.fetch("IMAGE", DEFAULT_IMAGE)
   end
