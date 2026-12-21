@@ -13,3 +13,5 @@ gem "standard", "~> 1.3"
 
 # rack middleware
 gem "committee", "~> 5.6"
+
+gem "sqlite3", ">= 2.10"

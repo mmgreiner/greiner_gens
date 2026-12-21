@@ -61,6 +61,30 @@ namespace :db do
     database_tasks.migrate_status
   end
 
+  desc "Generate an ActiveRecord migration[create_users]"
+  task :migration, [:name] => :environment do |_t, args|
+    name = args[:name]
+    timestamp = Time.now.utc.strftime("%Y%m%d%H%M%S")
+    filename = "#{timestamp}_#{name.underscore}.rb"
+    path = File.join("db", "migrate", filename)
+
+    FileUtils.mkdir_p("db/migrate")
+
+    File.write(path, <<~RUBY)
+      # frozen_string_literal: true
+
+      class #{name.camelize} < ActiveRecord::Migration[8.1]
+        def change
+          create_table #{name} do |t|
+            t.string :hallo
+            t.timestamps
+          end
+        end
+      end
+    RUBY
+    puts "Created #{path}"
+  end
+
   desc "Load seed data"
   task seed: :environment do
     database_tasks.load_seed
