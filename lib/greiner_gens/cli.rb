@@ -20,7 +20,7 @@ module GreinerGens
       Creates rake files in lib/tasks. Docker and Container provide common tasks 
       including build, run, stop, logs and cleanup.
 
-      Either also generate a rakefile, or imagesn your Rakefile, be sure to include lib/tasks with: 
+      Either also generate a rakefile, or in your Rakefile, be sure to include lib/tasks with: 
         Dir.glob("lib/tasks/**/*.rb").sort.each do |task_file|
           import task_file
         end 

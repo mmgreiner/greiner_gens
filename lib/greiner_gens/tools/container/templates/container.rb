@@ -1,29 +1,31 @@
 # frozen_string_literal: true
 
+include Support
+
 namespace :container do
   desc "Build container image"
   task :build do
-    sh "container", "build", "-t", ENV.fetch("IMAGE", "app:latest"), "."
+    sh "container", "build", "-t", impage, "."
   end
 
   desc "Run container"
   task :run do
-    sh "container", "run", "--name", ENV.fetch("NAME", "app"), ENV.fetch("IMAGE", "app:latest")
+    sh "container", "run", "--name", name, image
   end
 
   desc "Start container"
   task :start do
-    sh "container", "start", ENV.fetch("NAME", "app")
+    sh "container", "start", name
   end
 
   desc "Stop container"
   task :stop do
-    sh "container", "stop", ENV.fetch("NAME", "app")
+    sh "container", "stop", name
   end
 
   desc "Remove container"
   task :rm do
-    sh "container", "delete", ENV.fetch("NAME", "app")
+    sh "container", "delete", name
   end
 
   desc "List containers"
@@ -38,6 +40,6 @@ namespace :container do
 
   desc "Show container logs"
   task :logs do
-    sh "container", "logs", ENV.fetch("NAME", "app")
+    sh "container", "logs", name
   end
 end

@@ -4,10 +4,11 @@ require_relative "tool_test_helper"
 
 class ContainerTest < ToolTest
   %w[container docker].each do |virt|
-    define_method("test_generates#{virt}_tasks") do
+    define_method("test_generates_#{virt}_tasks") do
       in_temporary_project do
         GreinerGens::CLI.start([virt])
 
+        assert File.exist?("lib/tasks/support.rb"), "support.rb not found"
         assert File.exist?("lib/tasks/#{virt}.rb")
 
         content = File.read("lib/tasks/#{virt}.rb")
