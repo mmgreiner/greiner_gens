@@ -4,9 +4,28 @@ require "thor"
 
 require_relative "tools/docker/docker"
 require_relative "tools/container/container"
+require_relative "tools/rakefile/rakefile"
 
 module GreinerGens
   class CLI < Thor
+    long_desc <<~DESC
+      Generates various rake tasks.
+
+      Available commands:
+
+        docker     Generate Docker Rake tasks
+        container  Generate Apple Container Rake tasks
+        rakefile   Generate a standalone Rakefile
+
+      Creates rake files in lib/tasks. Docker and Container provide common tasks 
+      including build, run, stop, logs and cleanup.
+
+      Either also generate a rakefile, or imagesn your Rakefile, be sure to include lib/tasks with: 
+        Dir.glob("lib/tasks/**/*.rb").sort.each do |task_file|
+          import task_file
+        end 
+    DESC
+
     desc "docker", "Generate Docker Rake tasks"
     def docker
       Tools::Docker.start([])
@@ -15,6 +34,11 @@ module GreinerGens
     desc "container", "Generate Apple Container Rake tasks"
     def container
       Tools::Container.start([])
+    end
+
+    desc "rakefile", "Generate a standalone Rakefile. Options: --standard, --minitest"
+    def rakefile(*args)
+      Tools::Rakefile.start(args)
     end
   end
 end
