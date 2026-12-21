@@ -38,6 +38,7 @@ class RakefileTest < ToolTest
   def test_generates_rakefile_with_standard_and_minitest
     GreinerGens::CLI.start(["rakefile", "--standard", "--minitest"])
     content = File.read("Rakefile")
+    puts content
     assert_includes content, "standard/rake"
     assert_includes content, "rake/testtask"
   end

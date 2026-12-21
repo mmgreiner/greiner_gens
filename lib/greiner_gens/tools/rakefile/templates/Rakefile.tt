@@ -1,28 +1,20 @@
 # frozen_string_literal: true
 
+<%- defaults = [] -%>
 require "rake"
+<%- if options[:standard] -%>require "standard/rake"<%- defaults << "standard" -%><%- end %>
+<%- if options[:minitest] -%>require "rake/testtask"<%- defaults << "test" -%><%- end %>
 
 # Load all task files from lib/tasks
 Dir.glob("lib/tasks/**/*.rb").sort.each do |task_file|
   import task_file
 end
 
-<% defaults = [] %>
-
-<%- if options[:standard] -%>
-<%- defaults << "standard" -%>
-require "standard/rake"
-<%- end -%>
-<%- if options[:minitest] -%>
-<%- defaults << "test" -%>
-require "rake/testtask"
-<%- end -%>
-
 Rake::TestTask.new(:test) do |t|
   t.libs << "test"
   t.pattern = "test/**/*_test.rb"
 end
 
-<% unless defaults.empty? %>
-default: <%= defaults %>
-<% end %>
+<%- unless defaults.empty? -%>
+task default: <%= defaults %>
+<%- end -%>
