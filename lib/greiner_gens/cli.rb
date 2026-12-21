@@ -5,6 +5,7 @@ require "thor"
 require_relative "tools/docker/docker"
 require_relative "tools/container/container"
 require_relative "tools/rakefile/rakefile"
+require_relative "tools/active_record/active_record"
 require_relative "version"
 
 module GreinerGens
@@ -22,6 +23,7 @@ module GreinerGens
         docker     Generate Docker Rake tasks
         container  Generate Apple Container Rake tasks
         rakefile   Generate a standalone Rakefile
+        active_record Generate active record tasks if rails is not used
 
       Creates rake files in lib/tasks. Docker and Container provide common tasks 
       including build, run, stop, logs and cleanup.
@@ -50,6 +52,11 @@ module GreinerGens
     desc "rakefile", "Generate a standalone Rakefile. Options: --standard, --minitest"
     def rakefile(*args)
       Tools::Rakefile.start(args)
+    end
+
+    desc "active_record", "Generate active_record tasks"
+    def active_record(*args)
+      Tools::ActiveRecord.start(args)
     end
   end
 end

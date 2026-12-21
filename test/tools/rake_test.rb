@@ -27,7 +27,7 @@ class RakeTest < ToolTest
     assert_includes stdout, "docker:run"
   end
 
-  def rake_T_minitest
+  def test_rake_T_minitest
     GreinerGens::CLI.start(["rakefile", "--minitest", "--standard"])
     assert File.exist? "Rakefile"
 

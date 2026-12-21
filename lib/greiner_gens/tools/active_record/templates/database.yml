@@ -1,0 +1,11 @@
+development:
+  adapter: sqlite3
+  database: storage/_development.sqlite3
+
+test:
+  adapter: sqlite3
+  database: storage/_test.sqlite3
+
+production:
+  adapter: sqlite3
+  database: storage/_production.sqlite3
