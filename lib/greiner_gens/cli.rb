@@ -5,9 +5,15 @@ require "thor"
 require_relative "tools/docker/docker"
 require_relative "tools/container/container"
 require_relative "tools/rakefile/rakefile"
+require_relative "version"
 
 module GreinerGens
   class CLI < Thor
+    package_name "greiner_gens"
+    def self.exit_on_failure?
+      true
+    end
+
     long_desc <<~DESC
       Generates various rake tasks.
 
@@ -25,6 +31,11 @@ module GreinerGens
           import task_file
         end 
     DESC
+
+    desc "version", "Show version"
+    def version
+      puts GreinerGens::VERSION
+    end
 
     desc "docker", "Generate Docker Rake tasks"
     def docker
