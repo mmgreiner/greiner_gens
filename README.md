@@ -66,7 +66,7 @@ Slim:
 ...
 ~~~
 
-### Use Slim
+### Use [Slim][slim-rails]
 
 ~~~bash
 bin/rails generate greiner:slim
@@ -75,6 +75,7 @@ bin/rails generate greiner:slim
 Bundle complete! 18 Gemfile dependencies, 119 gems now installed.
       insert  config/application.rb
 ~~~
+
 
 ### Use [simplecss]
 
